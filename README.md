@@ -98,3 +98,8 @@ Copy-Item .env.example .env
 - File issues and feature requests in GitHub Issues.
 - For questions and design proposals, open a Discussion or start with an Issue to scope the change.
 
+## Project files
+
+- [docker-compose.yml](docker-compose.yml)
+- [requirements.txt](requirements.txt)
+- [backend](backend)
