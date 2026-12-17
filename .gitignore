@@ -17,3 +17,13 @@ log/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+
+# Local API data / DB / builds
+backend/users.csv
+*.db
+*.sqlite3
+dist/
+build/
+frontend/dist/
+frontend/node_modules/

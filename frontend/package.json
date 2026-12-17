@@ -1,0 +1,10 @@
+{
+  "name": "proact-agent-jinx-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Web operations console for PROACT Agent Jinx",
+  "scripts": {
+    "dev": "node -e \"const http=require('node:http'),fs=require('node:fs'),path=require('node:path');const types={'.html':'text/html','.js':'text/javascript','.css':'text/css'};const port=process.env.PORT||4174;http.createServer((req,res)=>{const p=req.url==='/'?'index.html':req.url.split('?')[0].replace(/^\\//,'');const f=path.resolve(p);if(!f.startsWith(process.cwd())||!fs.existsSync(f)){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':(types[path.extname(f)]||'application/octet-stream')+'; charset=utf-8'});fs.createReadStream(f).pipe(res);}).listen(port,()=>console.log('Jinx frontend on http://localhost:'+port));\"",
+    "build": "node -e \"const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','app.js','styles.css'])fs.copyFileSync(f,'dist/'+f);console.log('Built static Jinx frontend to dist/');\""
+  }
+}

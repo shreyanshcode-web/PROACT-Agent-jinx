@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <title>PROACT Agent Jinx · Operations Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">JX</div>
+          <div>
+            <strong>PROACT Agent · Jinx</strong>
+            <small>Autonomous Engineering Runtime</small>
+          </div>
+        </div>
+        <div class="endpoint-controls">
+          <label class="sr-only" for="api-base-input">Backend API URL</label>
+          <input id="api-base-input" type="url" placeholder="https://proact-agent-jinx-api.onrender.com" />
+          <button id="save-api-btn" class="btn btn-secondary" type="button">Use URL</button>
+          <button id="reset-api-btn" class="btn btn-ghost" type="button">Default</button>
+          <button id="refresh-all-btn" class="btn btn-primary" type="button">Ping /health</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="status-banner" aria-live="polite">
+          <div class="status-pill">
+            <span id="health-dot" class="dot"></span>
+            <strong id="health-label">Checking backend…</strong>
+          </div>
+          <div class="metrics-row">
+            <div class="metric">
+              <span>Service</span>
+              <strong id="metric-service">—</strong>
+            </div>
+            <div class="metric">
+              <span>LLM Provider</span>
+              <strong id="metric-provider">—</strong>
+            </div>
+            <div class="metric">
+              <span>Queue Depth</span>
+              <strong id="metric-queue">0</strong>
+            </div>
+            <div class="metric">
+              <span>Tasks Logged</span>
+              <strong id="metric-tasks">0</strong>
+            </div>
+            <div class="metric">
+              <span>Latency</span>
+              <strong id="metric-latency">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">PROMPT DISPATCH</p>
+                <h1>Execute Agent Prompt</h1>
+              </div>
+              <span class="tag">POST /api/prompt</span>
+            </div>
+            <form id="prompt-form" class="stack">
+              <label for="prompt-input">Engineering Task or Instruction</label>
+              <textarea
+                id="prompt-input"
+                rows="4"
+                required
+                placeholder="Example: Audit micro-modules and summarize active capability surface."
+              ></textarea>
+              <div class="actions-row">
+                <div class="preset-group">
+                  <button class="chip" type="button" data-prompt="Inspect runtime health and active sandbox modules">Runtime audit</button>
+                  <button class="chip" type="button" data-prompt="Plan a multi-step code verification run">Verification plan</button>
+                </div>
+                <button class="btn btn-primary" type="submit" id="send-prompt-btn">Queue Prompt →</button>
+              </div>
+            </form>
+            <div class="output-wrap">
+              <p class="eyebrow">LAST RESPONSE</p>
+              <pre id="prompt-output" class="console">// Waiting for prompt execution…</pre>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">ACCESS SANDBOX</p>
+                <h2>Operator Session</h2>
+              </div>
+              <span id="auth-badge" class="tag">Guest</span>
+            </div>
+            <form id="auth-form" class="stack">
+              <div class="two-col">
+                <div>
+                  <label for="auth-username">Username</label>
+                  <input id="auth-username" required autocomplete="username" placeholder="engineer" />
+                </div>
+                <div>
+                  <label for="auth-password">Password</label>
+                  <input id="auth-password" required type="password" autocomplete="current-password" placeholder="••••••••" />
+                </div>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-secondary" type="button" id="signup-btn">Sign Up (/api/signup)</button>
+                <button class="btn btn-primary" type="submit" id="login-btn">Log In (/api/login)</button>
+              </div>
+            </form>
+            <div class="output-wrap">
+              <p class="eyebrow">SESSION OUTPUT</p>
+              <pre id="auth-output" class="console">// Authenticate or register a test operator against FastAPI.</pre>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">EXECUTION LOG</p>
+                <h2>Queued Tasks</h2>
+              </div>
+              <button class="btn btn-ghost" type="button" id="refresh-tasks-btn">Refresh</button>
+            </div>
+            <div id="task-list" class="list-box">
+              <p class="empty">No tasks inspected yet.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">MICRO-ARCHITECTURE</p>
+                <h2>Discovered Capabilities</h2>
+              </div>
+              <span id="cap-count" class="tag">0 groups</span>
+            </div>
+            <div id="capabilities-grid" class="cap-grid">
+              <p class="empty">Waiting for /api/capabilities…</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
